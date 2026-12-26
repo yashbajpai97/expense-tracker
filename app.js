@@ -45,9 +45,33 @@ function deleteExpense(id) {
   if (editingId === id) resetForm();
   showExpenses();
 }
+function showChart() {
+  const chart = document.querySelector('#chart');
+  const month = new Date().toLocaleDateString('en-CA').slice(0, 7);
 
+  const totals = categories.map((category) => ({
+    category,
+    spent: expenses
+      .filter((e) => e.category === category && e.date.startsWith(month))
+      .reduce((total, e) => total + e.amount, 0)
+  }));
+  const highest = Math.max(...totals.map((t) => t.spent), 1);
+
+  chart.textContent = '';
+  for (const { category, spent } of totals) {
+    const label = document.createElement('div');
+    label.textContent = `${category}: ₹${Math.round(spent * 100) / 100}`;
+
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.width = `${(spent / highest) * 100}%`;
+
+    chart.append(label, bar);
+  }
+}
 function showExpenses() {
     showBudgets();
+    showChart();
   list.textContent = '';
   for (const e of expenses) {
     const item = document.createElement('li');

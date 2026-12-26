@@ -3,3 +3,4 @@ label { display: block; margin-bottom: 12px; }
 input, select, button { display: block; width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px; }
 button { background: #222; color: #fff; border: 0; border-radius: 6px; }
 li button { display: inline-block; width: auto; margin: 4px 0 4px 8px; padding: 6px 10px; }
+.bar { height: 12px; background: #2563eb; border-radius: 4px; margin: 4px 0 12px; }
