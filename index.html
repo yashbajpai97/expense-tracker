@@ -28,7 +28,15 @@
     </label>
     <button type="submit">Save expense</button>
   </form>
-
+  <h2>Monthly budgets</h2>
+    <form id="budget-form">
+    <label>Food <input type="number" name="Food" min="0" step="0.01"></label>
+    <label>Travel <input type="number" name="Travel" min="0" step="0.01"></label>
+    <label>Bills <input type="number" name="Bills" min="0" step="0.01"></label>
+    <label>Shopping <input type="number" name="Shopping" min="0" step="0.01"></label>
+    <button type="submit">Save limits</button>
+    </form>
+    <ul id="summary"></ul>
   <h2>Saved expenses</h2>
   <ul id="list"></ul>
 

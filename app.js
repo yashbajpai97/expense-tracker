@@ -47,6 +47,7 @@ function deleteExpense(id) {
 }
 
 function showExpenses() {
+    showBudgets();
   list.textContent = '';
   for (const e of expenses) {
     const item = document.createElement('li');
@@ -80,6 +81,45 @@ form.addEventListener('submit', (event) => {
   resetForm();
   showExpenses();
 });
+const budgetForm = document.querySelector('#budget-form');
+const summary = document.querySelector('#summary');
+const categories = ['Food', 'Travel', 'Bills', 'Shopping'];
+const budgets = JSON.parse(localStorage.getItem('budgets')) || {};
 
+function showBudgets() {
+  const month = new Date().toLocaleDateString('en-CA').slice(0, 7); // YYYY-MM
+  summary.textContent = '';
+
+  for (const category of categories) {
+    const spent = expenses
+      .filter((e) => e.category === category && e.date.startsWith(month))
+      .reduce((total, e) => total + e.amount, 0);
+    const limit = budgets[category] || 0;
+    const left = Math.round((limit - spent) * 100) / 100;
+
+    const item = document.createElement('li');
+    if (limit === 0) {
+      item.textContent = `${category}: ₹${spent} spent, no limit set`;
+    } else if (left >= 0) {
+      item.textContent = `${category}: ₹${left} left of ₹${limit}`;
+    } else {
+      item.textContent = `${category}: ₹${-left} over your ₹${limit} limit`;
+    }
+    summary.append(item);
+  }
+}
+
+for (const category of categories) {
+  budgetForm.elements[category].value = budgets[category] ?? '';
+}
+
+budgetForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  for (const category of categories) {
+    budgets[category] = Number(budgetForm.elements[category].value);
+  }
+  localStorage.setItem('budgets', JSON.stringify(budgets));
+  showBudgets();
+});
 resetForm();
 showExpenses();
